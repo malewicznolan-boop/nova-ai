@@ -1,0 +1,118 @@
+
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#090a10">
+    <title>NOVA AI</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="app">
+
+        <aside class="sidebar" id="sidebar">
+            <div class="brand">
+                <div class="logo">N</div>
+                <span>NOVA</span>
+                <button class="close-sidebar" onclick="toggleSidebar()">×</button>
+            </div>
+
+            <button class="new-chat" onclick="newChat()">
+                <span>＋</span> Neuer Chat
+            </button>
+
+            <div class="history-title">DEINE GESPRÄCHE</div>
+            <div class="history" id="history">
+                <div class="empty-history">Noch keine Chats</div>
+            </div>
+
+            <div class="sidebar-bottom">
+                <button onclick="showSettings()">⚙ Einstellungen</button>
+                <div class="profile">
+                    <div class="avatar">N</div>
+                    <div>
+                        <strong>NOVA User</strong>
+                        <small>Free Account</small>
+                    </div>
+                </div>
+            </div>
+        </aside>
+
+        <main class="main">
+            <header class="topbar">
+                <button class="menu-button" onclick="toggleSidebar()">☰</button>
+                <div class="model-name">
+                    <span class="status-dot"></span>
+                    NOVA <span class="version">PREVIEW</span>
+                </div>
+                <button class="settings-button" onclick="showSettings()">⚙</button>
+            </header>
+
+            <section class="chat-area" id="chatArea">
+                <div class="welcome" id="welcome">
+                    <div class="welcome-logo">N</div>
+                    <h1>Was geht, <span>Explorer?</span></h1>
+                    <p>Ich bin NOVA. Deine Unterhaltung beginnt hier.</p>
+
+                    <div class="suggestions">
+                        <button onclick="suggest('Wer bist du?')">
+                            <span>🧠</span>
+                            <strong>Wer bist du?</strong>
+                            <small>Lerne NOVA kennen</small>
+                        </button>
+
+                        <button onclick="suggest('Erzähl mir einen interessanten Fakt.')">
+                            <span>✨</span>
+                            <strong>Überrasch mich</strong>
+                            <small>Entdecke etwas Neues</small>
+                        </button>
+
+                        <button onclick="suggest('Hilf mir beim Programmieren.')">
+                            <span>💻</span>
+                            <strong>Programmieren</strong>
+                            <small>Ideen verwirklichen</small>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="messages" id="messages"></div>
+            </section>
+
+            <footer class="composer-area">
+                <form class="composer" id="chatForm">
+                    <textarea
+                        id="messageInput"
+                        placeholder="Schreibe NOVA eine Nachricht..."
+                        rows="1"
+                        autocomplete="off"
+                    ></textarea>
+                    <button type="submit" id="sendButton">↑</button>
+                </form>
+                <p class="disclaimer">
+                    NOVA AI · Independent AI Project · Early Preview
+                </p>
+            </footer>
+        </main>
+    </div>
+
+    <div class="modal" id="settingsModal">
+        <div class="modal-content">
+            <button class="modal-close" onclick="hideSettings()">×</button>
+            <div class="modal-logo">N</div>
+            <h2>NOVA Einstellungen</h2>
+            <p>Deine persönliche NOVA-Konfiguration.</p>
+
+            <label for="username">Dein Anzeigename</label>
+            <input id="username" type="text" placeholder="Dein Name">
+
+            <button class="save-settings" onclick="saveSettings()">
+                Einstellungen speichern
+            </button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
